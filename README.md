@@ -29,6 +29,23 @@
 
 ---
 
+使用 NodeWarden 项目，100% 兼容 Bitwarden 官方 API 与客户端。我们直接将它部署在 Cloudflare 全球边缘网络上，不仅完全免费，而且无需你管理任何物理服务器。它能帮你彻底解决跨平台密码同步、手机原生 App 自动填充的痛点，并提供比浏览器本地数据库强上百倍的加密保护，防止被盗号木马一锅端。
+
+部署相关资源与配置信息
+项目开源地址： https://github.com/shuaiplus/nodewarden
+Cloudflare 平台： https://dash.cloudflare.com/
+官方浏览器插件： 建议直接在 Chrome/Edge 应用商店搜索由官方认证开发的 Bitwarden
+
+环境变量配置 (Worker - 设置 - 变量和机密)
+JWT_SECRET（类型选择：密钥）：一串 32 位以上的随机垃圾字符（用于签名登录状态）。
+JWT_REFRESH_SECRET（类型选择：密钥）：另一串不同的 32 位以上随机垃圾字符。
+ALLOWED_EMAILS（类型选择：文本）：只允许注册的邮箱白名单（多个邮箱用英文逗号隔开，防止服务被他人扫到并盗用）。
+
+部署命令 (Worker - 构建与部署设置)
+若未使用信用卡绑定 Cloudflare（KV 白嫖模式）： 修改部署命令为 npm run deploy:kv
+若已绑定信用卡（R2 模式，可获得免费 10GB 附件存储）： 保持默认 npm run deploy
+---
+
 ## 与 Bitwarden 官方服务端能力对比
 
 | 能力 | Bitwarden | NodeWarden | 说明 |
